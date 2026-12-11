@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="portfolioApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shreyas Y S | Computer Engineering Student">
+  <title>Shreyas Y S | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body ng-controller="PortfolioController as vm">
+  <header class="site-header">
+    <a class="brand" href="#" ng-click="vm.setTab('about')">
+      <span class="brand-mark">S</span>
+      <span>Shreyas<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button
+        ng-repeat="tab in vm.tabs"
+        ng-class="{active: vm.activeTab===tab.id}"
+        ng-click="vm.setTab(tab.id)">
+        {{tab.label}}
+      </button>
+    </nav>
+    <button
+      class="menu-toggle"
+      ng-click="vm.menuOpen=!vm.menuOpen"
+      aria-label="Toggle navigation">
+      ☰
+    </button>
+  </header>
+  <nav class="mobile-nav" ng-if="vm.menuOpen">
+    <button
+      ng-repeat="tab in vm.tabs"
+      ng-click="vm.setTab(tab.id);vm.menuOpen=false">
+      {{tab.label}}
+    </button>
+  </nav>
+  <main>
+    <section class="hero" ng-show="vm.activeTab==='about'">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-line"></span>
+          HELLO, I'M
+        </p>
+        <h1>Shreyas <span>Y S</span></h1>
+        <h2>
+          Computer Engineering Student
+          <span class="muted">|</span>
+          Technology Enthusiast
+          <span class="muted">|</span>
+          Aspiring Innovator
+        </h2>
+        <p class="hero-intro">
+          Exploring technology, learning through projects,
+          and turning ideas into practical solutions.
+        </p>
+        <div class="hero-actions">
+          <button
+            class="btn primary"
+            ng-click="vm.setTab('projects')">
+            Explore my work <span>↗</span>
+          </button>
+          <button
+            class="btn secondary"
+            ng-click="vm.setTab('contact')">
+            Get in touch
+          </button>
+        </div>
+        <div class="social-row">
+          <a href="https://github.com/shreyasys2397"
+             target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+          <a href="https://www.linkedin.com/in/shreyas-ys-028796394/"
+             target="_blank" rel="noopener">
+            LinkedIn ↗
+          </a>
+          <a href="mailto:shreyasys2397@gmail.com">
+            Email ↗
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="portrait-frame">
+          <img
+            src="assets/profile.jpg"
+            alt="Portrait of Shreyas"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <div class="portrait-fallback">SYS</div>
+        </div>
+        <div class="floating-note">
+          <span class="note-dot"></span>
+          Learning by building
+        </div>
+        <div class="visual-ring"></div>
+      </div>
+    </section>
+    <section class="content-section" ng-show="vm.activeTab==='about'">
+      <div class="section-heading">
+        <p class="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>
+          Curious by nature.<br>
+          <span>Practical by learning.</span>
+        </h2>
+      </div>
+      <div class="about-grid">
+        <article class="surface about-text">
+          <p>
+            I’m a second-year B.E. Computer Engineering student at
+            Maharaja Institute of Technology, Mysore (Autonomous).
+            I enjoy exploring how software and emerging technologies
+            can solve practical problems.
+          </p>
+          <p>
+            Through coursework, workshops, team projects and competitions,
+            I’m building my technical foundation and learning to approach
+            problems with curiosity, research and experimentation.
+          </p>
+        </article>
+        <article class="surface highlight-card">
+          <span class="card-kicker">CURRENT FOCUS</span>
+          <h3>Learning. Building. Improving.</h3>
+          <p>
+            Developing stronger foundations in programming,
+            web technologies, data visualisation and robotics.
+          </p>
+          <span class="highlight-number">
+            02<span> / YEAR</span>
+          </span>
+        </article>
+      </div>
+      <div class="mini-stats">
+        <div>
+          <strong>2nd</strong>
+          <span>Year of Engineering</span>
+        </div>
+        <div>
+          <strong>03</strong>
+          <span>Project highlights & experiences</span>
+        </div>
+        <div>
+          <strong>∞</strong>
+          <span>Curiosity to learn</span>
+        </div>
+      </div>
+    </section>
+    <section class="content-section" ng-show="vm.activeTab==='education'">
+      <div class="section-heading">
+        <p class="eyebrow">MY ACADEMIC JOURNEY</p>
+        <h2>
+          Educational <span>qualification</span>
+        </h2>
+        <p class="section-lead">
+          The learning path that brought me here.
+        </p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="surface timeline-card">
+            <span class="card-kicker">2025 – PRESENT</span>
+            <h3>B.E. Computer Engineering</h3>
+            <p>
+              Maharaja Institute of Technology, Mysore (Autonomous)
+            </p>
+            <span class="tag">2nd Year</span>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="surface timeline-card">
+            <span class="card-kicker">2023 – 2025</span>
+            <h3>Pre-University Course (PUC)</h3>
+            <p>Jyothy Kendriya Vidyalaya, Bengaluru</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="surface timeline-card">
+            <span class="card-kicker">COMPLETED 2023</span>
+            <h3>Secondary School (10th)</h3>
+            <p>Mitra Academy, Bengaluru</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="content-section" ng-show="vm.activeTab==='skills'">
+      <div class="section-heading">
+        <p class="eyebrow">TOOLS & TECHNOLOGIES</p>
+        <h2>Tech <span>skills</span></h2>
+        <p class="section-lead">
+          A growing toolkit, built through practice and projects.
+        </p>
+      </div>
+      <div class="skill-grid">
+        <article
+          class="surface skill-card"
+          ng-repeat="skill in vm.skills">
+          <div class="skill-icon">{{skill.icon}}</div>
+          <h3>{{skill.name}}</h3>
+          <p>{{skill.note}}</p>
+        </article>
+      </div>
+    </section>
+    <section class="content-section" ng-show="vm.activeTab==='projects'">
+      <div class="section-heading">
+        <p class="eyebrow">SELECTED WORK</p>
+        <h2>
+          Projects & <span>experiences</span>
+        </h2>
+        <p class="section-lead">
+          A few projects where I’ve explored ideas and applied
+          what I’m learning.
+        </p>
+      </div>
+      <div class="project-grid">
+        <article class="surface project-card">
+          <div class="project-top">
+            <span class="project-index">01</span>
+            <span class="project-type">AGRI-TECH</span>
+          </div>
+          <h3>AgriVault / CropFresh Manager</h3>
+          <p>
+            An agricultural storage and crop management concept
+            focused on monitoring crop conditions and managing
+            stored produce.
+          </p>
+          <div class="tag-row">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Supabase</span>
+          </div>
+          <div class="project-links">
+            <a
+              href="https://github.com/shreyasys2397/CropFresh-Manager"
+              target="_blank"
+              rel="noopener">
+              View GitHub Repository ↗
+            </a>
+          </div>
+        </article>
+        <article class="surface project-card">
+          <div class="project-top">
+            <span class="project-index">02</span>
+            <span class="project-type">WEB APPLICATION</span>
+          </div>
+          <h3>Vehicle Telemetry Dashboard</h3>
+          <p>
+            A vehicle monitoring and management web application
+            exploring dashboard interfaces, vehicle records
+            and data handling.
+          </p>
+          <div class="tag-row">
+            <span class="tag">AngularJS</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <div class="project-links">
+            <a
+              href="https://github.com/shreyasys2397/AngularJS-Project"
+              target="_blank"
+              rel="noopener">
+              View GitHub Repository ↗
+            </a>
+          </div>
+        </article>
+      </div>
+      <div class="achievement-strip">
+        <p class="eyebrow">MILESTONES</p>
+        <div class="achievement">
+          <strong>3rd Place</strong>
+          <span>
+            ROS2 Simulation Hackathon Competition ·
+            Team Vertex · BNMIT · 18 Nov 2026
+          </span>
+        </div>
+        <div class="achievement">
+          <strong>2nd Place</strong>
+          <span>
+            IDT Interdisciplinary Project Exhibition ·
+            Team HarvestTech · 24 Jan 2026
+          </span>
+        </div>
+        <div class="achievement">
+          <strong>Participant</strong>
+          <span>
+            Smart India Hackathon 2026 Internal Hackathon
+          </span>
+        </div>
+      </div>
+    </section>
+    <section class="content-section" ng-show="vm.activeTab==='certificates'">
+      <div class="section-heading">
+        <p class="eyebrow">CONTINUOUS LEARNING</p>
+        <h2>
+          Certificates & <span>credentials</span>
+        </h2>
+        <p class="section-lead">
+          Workshops, courses and experiences that add to my learning.
+        </p>
+      </div>
+      <div class="certificate-tools">
+        <input
+          type="search"
+          ng-model="vm.certSearch"
+          placeholder="Search certificates...">
+        <select ng-model="vm.certCategory">
+
+          <option value="">All categories</option>
+          <option>Course</option>
+          <option>Workshop</option>
+          <option>Competition</option>
+          <option>Achievement</option>
+          <option>Participation</option>
+        </select>
+      </div>
+      <p class="empty-state" ng-if="!vm.certificates.length">
+        Certificates will appear here once they are published
+        from the admin panel.
+      </p>
+      <div class="certificate-grid">
+        <article
+          class="surface certificate-card"
+          ng-repeat="cert in vm.filteredCertificates()">
+          <div class="certificate-icon">▤</div>
+          <span class="card-kicker">
+            {{cert.category || 'CERTIFICATE'}}
+          </span>
+          <h3>{{cert.title}}</h3>
+          <p>{{cert.issuer}}</p>
+          <small>{{cert.issue_date | date:'MMM yyyy'}}</small>
+          <button
+            class="text-link"
+            ng-click="vm.openCertificate(cert)">
+            View certificate ↗
+          </button>
+        </article>
+      </div>
+    </section>
+    <section class="content-section" ng-show="vm.activeTab==='contact'">
+      <div class="section-heading">
+        <p class="eyebrow">LET'S CONNECT</p>
+        <h2>
+          Have something in <span>mind?</span>
+        </h2>
+        <p class="section-lead">
+          For opportunities, collaboration or a simple conversation,
+          feel free to reach out.
+        </p>
+      </div>
+      <div class="contact-layout">
+        <div class="surface contact-info">
+          <h3>Contact details</h3>
+          <p>
+            <span>Email</span>
+            <a href="mailto:shreyasys2397@gmail.com">
+              shreyasys2397@gmail.com
+            </a>
+          </p>
+          <p>
+            <span>GitHub</span>
+            <a
+              href="https://github.com/shreyasys2397"
+              target="_blank"
+              rel="noopener">
+              github.com/shreyasys2397 ↗
+            </a>
+          </p>
+          <p>
+            <span>LinkedIn</span>
+            <a
+              href="https://www.linkedin.com/in/shreyas-ys-028796394/"
+              target="_blank"
+              rel="noopener">
+              View profile ↗
+            </a>
+          </p>
+        </div>
+        <form
+          class="surface contact-form"
+          ng-submit="vm.sendContact()"
+          novalidate>
+          <h3>Send a message</h3>
+          <label>
+            Your name
+            <input type="text" ng-model="vm.contact.name" required>
+          </label>
+          <label>
+            Email address
+            <input type="email" ng-model="vm.contact.email" required>
+          </label>
+          <label>
+            Message
+            <textarea
+              rows="5"
+              ng-model="vm.contact.message"
+              required>
+            </textarea>
+          </label>
+          <button class="btn primary" type="submit">
+            Prepare email ↗
+          </button>
+          <p class="form-note">
+            {{vm.contactStatus || 'This opens your email app. A server-side email service can be connected later.'}}
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+    <div
+    class="viewer-backdrop"
+    ng-if="vm.viewer"
+    ng-click="vm.closeViewer()">
+    <div
+      class="viewer"
+      ng-click="$event.stopPropagation()"
+      oncontextmenu="return false">
+      <div class="viewer-bar">
+        <strong>{{vm.viewer.title}}</strong>
+        <button
+          class="small-btn"
+          ng-click="vm.closeViewer()">
+          Close
+        </button>
+      </div>
+      <div class="viewer-body" id="viewerPages">
+        <p class="form-note" ng-if="vm.viewer.loading">
+          Loading certificate...
+        </p>
+        <p class="form-note" ng-if="vm.viewer.error">
+          {{vm.viewer.error}}
+        </p>
+        <img
+          ng-if="vm.viewer.src"
+          ng-src="{{vm.viewer.src}}"
+          draggable="false"
+          alt="Certificate">
+      </div>
+    </div>
+  </div>
+  <footer>
+    <a class="brand" href="#">
+      <span class="brand-mark">S</span>
+      <span>Shreyas<span class="brand-dot">.</span></span>
+    </a>
+    <span>Designed and built with curiosity.</span>
+    <span>© {{vm.year}} Shreyas Y S</span>
+  </footer>
+</body>
+</html>
